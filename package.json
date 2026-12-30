@@ -1,0 +1,55 @@
+{
+  "name": "@local/dsh-agent-manager",
+  "version": "0.1.0",
+  "description": "Agent Manager for DeepSeek Harness: an Agent Manager page that creates isolated task sessions, runs them concurrently, streams task activity, auto-runs a verification command after each completed turn, feeds failures back to the agent for up to three repair rounds, snapshots edits for one-click Accept/Undo, and asks for approval before dangerous commands or out-of-workspace writes. Tasks can run as agent teams: a lead coordinates worker subagents that each have their own role preset or custom instructions, per-agent model, shared team task board, and automatic result handoff. Multiple OpenAI-compatible Chat Completions API profiles (name, base URL, API key, model, capacities) can be configured, tested, and assigned per agent. A task can also run in deep-dive mode: a Solver proposes a root-cause hypothesis and patch, a fresh isolated Critic attacks it with structured counterexamples, and a fresh Verifier runs objective checks and returns PASS/FAIL with evidence; failures loop back to the Solver, and max rounds or repetitive verifier failures trip a circuit breaker with a residual-risk report. Swarm mode runs a Coordinator that scans the workspace and produces a zero-overlap explicit file-scope plan for named Workers; Workers execute in parallel through a bounded pool (default 3), are real-path/file-lock guarded and limited to their scopes, and coordinate through a persisted shared message board (cursor/ack/blocking wait) plus optional per-Worker Git worktrees; one global Verifier checks the integrated result with deterministic Host gates and a report. Each managed task and its worker agents also get read_file, write_file, apply_diff, delete_file, run_command, and search_codebase tools (Swarm Workers additionally get swarm_board_post, swarm_board_read, and swarm_board_wait).",
+  "homepage": "https://github.com/Jielieva/dsh-agent-manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jielieva/dsh-agent-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jielieva/dsh-agent-manager/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "agent-manager",
+    "multi-agent",
+    "task-orchestration"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "test",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

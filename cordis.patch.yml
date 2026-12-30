@@ -1,0 +1,25 @@
+- insert:
+    - id: agent-manager
+      name: '@local/dsh-agent-manager'
+      config:
+        maxTasks: 50
+        maxVerifyAttempts: 3
+        verifyTimeoutMs: 120000
+        autoVerify: true
+        guardDangerousCommands: true
+        guardOutsideWorkspaceWrites: true
+        snapshotMaxFileBytes: 262144
+        snapshotMaxTotalBytes: 4194304
+        maxLogEntries: 60
+        deepDiveMaxRounds: 3
+        deepDiveRoleTimeoutMs: 300000
+        deepDiveRoleRetries: 1
+        apiRequestTimeoutMs: 60000
+        apiMaxRetries: 3
+        apiRetryBaseDelayMs: 500
+        swarmMaxConcurrency: 3
+        swarmMaxWorkers: 12
+        swarmMaxPlanAttempts: 2
+        swarmWorkerTimeoutMs: 300000
+        swarmVerifierTimeoutMs: 300000
+        swarmWaitTimeoutMs: 120000
